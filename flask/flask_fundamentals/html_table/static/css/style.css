@@ -1,0 +1,11 @@
+* {
+    margin: 0px;
+    padding: 0px;
+}
+body {
+    width: 1000px;
+    margin: auto;
+}
+table {
+    margin-top: 100px;
+}
