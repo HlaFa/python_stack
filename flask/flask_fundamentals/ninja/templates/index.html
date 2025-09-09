@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ninja Gold</title>
+</head>
+<body>
+    <h2>Your Gold: {{ gold }}</h2>
+
+    <!-- Farm -->
+    <form action="/process_money" method="post">
+        <input type="hidden" name="building" value="farm">
+        <input type="submit" value="Find Gold in Farm!">
+    </form>
+
+    <!-- Cave -->
+    <form action="/process_money" method="post">
+        <input type="hidden" name="building" value="cave">
+        <input type="submit" value="Find Gold in Cave!">
+    </form>
+
+    <!-- House -->
+    <form action="/process_money" method="post">
+        <input type="hidden" name="building" value="house">
+        <input type="submit" value="Find Gold in House!">
+    </form>
+
+    <!-- Casino -->
+    <form action="/process_money" method="post">
+        <input type="hidden" name="building" value="casino">
+        <input type="submit" value="Try Your Luck at Casino!">
+    </form>
+
+    <!-- Reset -->
+    <form action="/reset">
+        <input type="submit" value="Reset Game">
+    </form>
+
+    <h3>Activities</h3>
+    <div>
+        {% for activity in activities %}
+            {{ activity|safe }}
+        {% endfor %}
+    </div>
+</body>
+</html>

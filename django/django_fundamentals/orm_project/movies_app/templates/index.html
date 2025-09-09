@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            padding-bottom: 20px;
+        }
+      .buttons a{
+background-color: blanchedalmond;
+color: #a82424;
+padding: 4px;
+box-shadow: 2px 1px brown;
+margin: 50px;
+text-decoration: none;
+      }  
+    </style>
+</head>
+
+<body>
+    <h1>Movie</h1>
+    <table rules="all">
+        <tr>
+            <td>id</td>
+            <td>name</td>
+            <td>Cover</td>
+        </tr>
+        {% for movie in movies %}
+        <tr>
+            <td>{{movie.id}}</td>
+            <td>{{movie.name}}</td>
+           <td> <img src="{{ movie.img}}" alt="image" height="40px"></td>
+        </tr>
+        {% endfor %}
+    </table>
+   <div class="buttons">
+    <a href="/add_movie">Create Movie</a>
+   </div>
+</body>
+
+</html>

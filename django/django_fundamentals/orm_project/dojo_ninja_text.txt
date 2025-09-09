@@ -1,0 +1,80 @@
+Create the Dojo class model
+class Dojo(models.Model):
+    name=models.CharField(max_length=255)
+    city=models.CharField(max_length=255)
+    state=models.CharField(max_length=2)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+--------------------------------------------------------------------------
+Create the Ninja class model
+class Ninja(models.Model):
+    first_name=models.CharField(max_length=255)
+    last_name=models.CharField(max_length=255)
+    dojo=models.ForeignKey(Dojo,related_name="ninjas",on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+--------------------------------------------------------------------------
+Query: Create 3 new dojos
+>>> from dojo_ninjas_app.models import *
+>>> Dojo.objects.create(name="Dojo A",city="Cairo",state="CA")
+<Dojo: Dojo object (1)>
+>>> Dojo.objects.create(name="Dojo B",city="Giza",state="GI")
+<Dojo: Dojo object (2)>
+>>> Dojo.objects.create(name="Dojo C",city="Tanta",state="TA")
+<Dojo: Dojo object (3)>
+--------------------------------------------------------------------------
+Query: Delete the 3 dojos you just created
+>>> Dojo.objects.all().delete()
+(3, {'dojo_ninjas_app.Dojo': 3})
+--------------------------------------------------------------------------
+Query: Create 3 more dojos
+>>> dojo1 =  Dojo.objects.create(name="Dojo E",city="Gaza",state="GA")
+>>> dojo2 = Dojo.objects.create(name="Dojo B",city="Giza",state="GI")
+>>> doj3 = Dojo.objects.create(name="Dojo C",city="Tanta",state="TA")
+--------------------------------------------------------------------------
+Query: Create 3 ninjas that belong to the first dojo
+>>> Ninja.objects.create(first_name="Hala",last_name="Fayez",dojo=dojo1)
+<Ninja: Ninja object (1)>
+>>> Ninja.objects.create(first_name="Hana",last_name="Mazen",dojo=dojo1)
+<Ninja: Ninja object (2)>
+>>> Ninja.objects.create(first_name="Dina",last_name="Emad",dojo=dojo1)
+<Ninja: Ninja object (3)>
+--------------------------------------------------------------------------
+Query: Create 3 ninjas that belong to the second dojo
+>>> Ninja.objects.create(first_name="Dana",last_name="Adam",dojo=dojo2)
+<Ninja: Ninja object (4)>
+>>> Ninja.objects.create(first_name="Mohammed",last_name="Esaa",dojo=dojo2)
+<Ninja: Ninja object (5)>
+>>> Ninja.objects.create(first_name="Malak",last_name="Asaad",dojo=dojo2)
+<Ninja: Ninja object (6)>
+--------------------------------------------------------------------------
+Query: Create 3 ninjas that belong to the third dojo
+>>> Ninja.objects.create(first_name="Ali",last_name="Ameer",dojo=doj3)
+<Ninja: Ninja object (7)>
+>>> Ninja.objects.create(first_name="Dema",last_name="Esam",dojo=doj3)
+<Ninja: Ninja object (8)>
+>>> Ninja.objects.create(first_name="Zaid",last_name="Esam",dojo=doj3)
+<Ninja: Ninja object (9)>
+--------------------------------------------------------------------------
+Query: Retrieve all the ninjas from the first dojo
+>>> dojo1.ninjas.all()
+<QuerySet [<Ninja: Ninja object (1)>, <Ninja: Ninja object (2)>, <Ninja: Ninja object (3)>]>
+--------------------------------------------------------------------------
+Query: Retrieve all the ninjas from the last dojo
+>>> doj3.ninjas.all()
+<QuerySet [<Ninja: Ninja object (7)>, <Ninja: Ninja object (8)>, <Ninja: Ninja object (9)>]>
+--------------------------------------------------------------------------
+Query: Retrieve the last ninja's dojo
+>>> last_ninja_dojo=Ninja.objects.last()
+>>> last_ninja_dojo.dojo
+<Dojo: Dojo object (6)>
+--------------------------------------------------------------------------
+Add a new text field called "desc" to your Dojo class
+    desc= models.TextField(default="old dojo")
+--------------------------------------------------------------------------
+Create and run the migration files to update the table in your database. If needed, provide a default value of "old dojo"
+Done
+--------------------------------------------------------------------------
+Query: Create a new dojo
+>>> Dojo.objects.create(name="Dojo H",city="Hebron",state="HE",desc="one of the oldest cities in Palestine")
+<Dojo: Dojo object (7)>

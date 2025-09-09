@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container border border-dark m-5 p-5">
+        <h1 class="text-center">Counter</h1>
+        <p>Number of Visits : {{ session['visits'] }} </p>
+        <p>Counter value : {{ session['count'] }} </p>
+        <a href="/"  class="link-success link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover mt-2">Refersh</a>
+        <a href="/increment_by_two" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover mt-2">Increment By Two</a>
+        <a href="/reset_counter" class="link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover mt-2">Reset Counter</a>
+        <form action="/increment_by_form" method="POST">
+            <label class="form-label">Increment By :</label>
+            <input type="number" name="amount" min="1" class="form-control" required >
+            <button type="submit" class="btn btn-primary mt-2">Increment</button>
+        </form>
+        <a href="/destroy_session" class="link-danger link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover mt-2">Destroy Session</a>
+    </div>
+</body>
+
+</html>

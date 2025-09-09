@@ -1,0 +1,14 @@
+* {
+    margin: 0px;
+    padding: 0px;
+}
+body {
+    width: 600px;
+    margin: 20px auto;
+}
+label ,select{
+    margin-bottom: 10px;
+}
+div{
+    margin-bottom: 10px;
+}

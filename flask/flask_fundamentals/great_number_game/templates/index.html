@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Great Number Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container text_center_mt-5">
+        <h1 class="mb_3">Welcome to the Great Number Game!</h1>
+        <p>I'm thinking of a number between 1 and 100</p>
+        <p>Take a guess</p>
+        {% if message %}
+        <div class="alert 
+        {% if color == 'red' %} alert-danger 
+        {% elif color == 'green' %} alert-success 
+        {% else %} alert-info 
+        {% endif %}">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        {% if not gameOver %}
+        <form action="/guess" method="post" class="m-3">
+            <div class="justify-content-center"> <input type="number" name="guess" min="1" max="100" required>
+                <button type="submit" class="btn btn-secondary mt-6">Guess</button>
+            </div>
+        </form>
+        {% else %}
+        {% if "Correct" in message %}
+        <form action="/submit_name" method="post">
+            <p>Enter your name for the leaderboard:</p>
+            <input type="text" name="name" required class="">
+            <button type="submit" class="btn btn-secondary mt-6">Submit</button>
+        </form>
+        {% endif %}
+        <a href="/reset"><button class="btn btn-secondary mt-3 mb-2">Play Again</button></a>
+        {% endif %}
+
+        <p>Attempt : {{attempt}}</p>
+        <a href="/leaderboard" class="btn btn-outline-dark mt-2">View Leaderboard</a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dojo Servey Index</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/style_show.css' %}">
+
+
+</head>
+
+<body class="bg-light ">
+    <div class="container mt-5 border p-4 mb-2">
+        <h4>Submitted Info</h4>
+        <table class="table-borderless">
+            <tr>
+                <th>Name:</th>
+                <td>{{name}}</td>
+            </tr>
+            <tr>
+                <th>Gender:</th>
+                <td>{{gender}}</td>
+            </tr>
+            <tr>
+                <th>Dojo Location:</th>
+                <td>{{location}}</td>
+            </tr>
+            <tr>
+                <th>Favourite Language:</th>
+                <td>{{language}}</td>
+            </tr>
+            <tr>
+                <th>Comments:</th>
+                <td>{{comment}}</td>
+            </tr>
+            <th>Interests:</th>
+            {% for interest in interests %}
+            <td> {{interest}} , </td>
+            {% endfor %}
+            </tr>
+        </table>
+        <div class="text-end">
+            <a href="/" class="btn btn-secondary shadow-lg pt-2 px-4 mt-2">Go Back</a>
+        </div>
+
+    </div>
+</body>
+
+</html>
